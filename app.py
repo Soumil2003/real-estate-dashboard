@@ -180,59 +180,58 @@ with tab1:
 with tab2:
     st.header("➕ Add New Property")
 
-    c1, c2, c3 = st.columns(3)
+    with st.form("add_property_form", clear_on_submit=True):
 
-    with c1:
-        owner_name = st.text_input("Owner Name", key="add_owner")
-        mobile_no = st.text_input("Mobile No", key="add_mobile")
-        property_type = st.selectbox(
-            "Property Type",
-            ["Flat", "Row House", "Bungalow"],
-            key="add_property_type"
+        c1, c2, c3 = st.columns(3)
+
+        with c1:
+            owner_name = st.text_input("Owner Name")
+            mobile_no = st.text_input("Mobile No")
+            property_type = st.selectbox(
+                "Property Type",
+                ["Flat", "Row House", "Bungalow"]
+            )
+            transaction_type = st.selectbox(
+                "Transaction Type",
+                ["Rent", "Sale"]
+            )
+            bhk = st.number_input("BHK", 0, 10)
+
+        with c2:
+            carpet_area = st.number_input("Carpet Area (sq.ft)", 0)
+            floor_no = st.number_input("Floor No", 0)
+            total_floors = st.number_input("Total Floors", 0)
+            age = st.number_input("Age of Property (years)", 0)
+
+        with c3:
+            locality = st.text_input("Locality")
+            expected_price = st.number_input("Expected Price / Rent", 0)
+            deposit = st.number_input("Deposit", 0)
+            brokerage = st.number_input("Brokerage", 0)
+
+        amenities = st.text_input("Amenities (comma separated)")
+        remarks = st.text_area("Remarks")
+
+        negotiable = st.selectbox("Negotiable", ["Yes", "No"])
+        availability = st.selectbox(
+            "Availability",
+            ["Immediate", "15 Days", "1 Month"]
         )
-        transaction_type = st.selectbox(
-            "Transaction Type",
-            ["Rent", "Sale"],
-            key="add_transaction"
-        )
-        bhk = st.number_input("BHK", 0, 10, key="add_bhk")
 
-    with c2:
-        carpet_area = st.number_input("Carpet Area", 0, key="add_carpet")
-        floor_no = st.number_input("Floor No", 0, key="add_floor")
-        total_floors = st.number_input("Total Floors", 0, key="add_total_floors")
-        age = st.number_input("Age of Property", 0, key="add_age")
+        submitted = st.form_submit_button("Add Property")
 
-    with c3:
-        locality = st.text_input("Locality", key="add_locality")
-        expected_price = st.number_input("Expected Price", 0, key="add_price")
-        deposit = st.number_input("Deposit", 0, key="add_deposit")
-        brokerage = st.number_input("Brokerage", 0, key="add_brokerage")
-
-    amenities = st.text_input("Amenities", key="add_amenities")
-    remarks = st.text_area("Remarks", key="add_remarks")
-
-    negotiable = st.selectbox("Negotiable", ["Yes", "No"], key="add_negotiable")
-    availability = st.selectbox(
-        "Availability",
-        ["Immediate", "15 Days", "1 Month"],
-        key="add_availability"
-    )
-
-    if st.button("Add Property"):
-        if not owner_name or not mobile_no:
-            st.error("Owner name and mobile number required.")
-        else:
-            insert_property((
-                owner_name, mobile_no, property_type, transaction_type,
-                bhk, carpet_area, floor_no, total_floors, age,
-                locality, expected_price, expected_price, deposit,
-                negotiable, availability, "Available", brokerage,
-                "Owner", "Yes", "Reference", amenities, remarks
-            ))
-            st.success("Property added successfully ✅")
-            clear_form()
-            st.rerun()
+        if submitted:
+            if not owner_name or not mobile_no:
+                st.error("Owner name and mobile number are required.")
+            else:
+                insert_property((
+                    owner_name, mobile_no, property_type, transaction_type,
+                    bhk, carpet_area, floor_no, total_floors, age,
+                    locality, expected_price, expected_price, deposit,
+                    negotiable, availability, "Available", brokerage,
+                    "Owner", "Yes", "Reference", amenities, remarks
+                ))
+                st.success("✅ Property added successfully")
 
 
 # ================= TAB 3 =================
@@ -257,3 +256,4 @@ with tab3:
                     restore_deal(row["id"])
                     st.success("Property restored to active listings")
                     st.rerun()
+
